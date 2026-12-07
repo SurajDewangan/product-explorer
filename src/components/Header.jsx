@@ -1,8 +1,13 @@
 import { Link, NavLink } from "react-router-dom";
-import { useCart } from "../context/CartContext.jsx";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  selectCartItemCount,
+  setIsCartOpen,
+} from "../store/cartSlice.js";
 
 export default function Header() {
-  const { itemCount, setIsCartOpen } = useCart();
+  const dispatch = useDispatch();
+  const itemCount = useSelector(selectCartItemCount);
 
   return (
     <header className="sticky top-0 z-30 border-b border-ink/10 bg-paper/90 backdrop-blur-xl">
@@ -25,7 +30,7 @@ export default function Header() {
             </svg>
           </span>
           <span className="text-[16px] font-black tracking-tight text-ink">
-            good<span className="text-ink/40">things</span><span className="ml-1 text-lime-700">.</span>
+            Suraj<span className="text-ink/40">Mart</span><span className="ml-1 text-lime-700">.</span>
           </span>
         </Link>
 
@@ -44,7 +49,7 @@ export default function Header() {
           </NavLink>
           <button
             type="button"
-            onClick={() => setIsCartOpen(true)}
+            onClick={() => dispatch(setIsCartOpen(true))}
             className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white transition hover:bg-ink/80"
             aria-label={`Open shopping cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
           >

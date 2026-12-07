@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ErrorState from "../components/ErrorState.jsx";
 import LoadingState from "../components/LoadingState.jsx";
-import { useCart } from "../context/CartContext.jsx";
 import { getProductById } from "../services/productApi.js";
+import { useDispatch } from "react-redux";
+import { addToCart, setIsCartOpen } from "../store/cartSlice.js";
 
 function formatPrice(price) {
   return new Intl.NumberFormat("en-US", {
@@ -15,7 +16,7 @@ function formatPrice(price) {
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
-  const { addToCart, setIsCartOpen } = useCart();
+  const dispatch = useDispatch();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -109,8 +110,8 @@ export default function ProductDetailsPage() {
             <button
               type="button"
               onClick={() => {
-                addToCart(product);
-                setIsCartOpen(true);
+                dispatch(addToCart(product));
+                dispatch(setIsCartOpen(true));
               }}
               disabled={product.stock === 0}
               className="mt-7 inline-flex w-fit items-center justify-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-bold text-white transition hover:bg-lime hover:text-black disabled:cursor-not-allowed disabled:opacity-50"

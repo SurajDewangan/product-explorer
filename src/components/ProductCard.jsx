@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useCart } from "../context/CartContext.jsx";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../store/cartSlice.js";
 
 function formatPrice(price) {
   return new Intl.NumberFormat("en-US", {
@@ -11,11 +12,11 @@ function formatPrice(price) {
 }
 
 export default function ProductCard({ product }) {
-  const { addToCart } = useCart();
+  const dispatch = useDispatch();
   const [added, setAdded] = useState(false);
 
   function handleAddToCart() {
-    addToCart(product);
+    dispatch(addToCart(product));
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1200);
   }

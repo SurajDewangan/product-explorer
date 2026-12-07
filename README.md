@@ -45,7 +45,7 @@ DummyJSON Products API par based responsive React + Vite product browser.
 
 ### 5. Add-to-cart feature
 
-`src/context/CartContext.jsx` cart items, quantities aur subtotal ko manage karta hai. Cart browser ke `localStorage` mein save hota hai, isliye reload ke baad bhi rehta hai. Cards ya details page se item add karein; header ke Bag button se quantity badhayein, item hataayein, aur subtotal dekhein.
+`src/store/cartSlice.js` Redux Toolkit ke saath cart items, quantities, drawer state aur derived cart data manage karta hai. `src/store/store.js` Redux store configure karta hai aur cart items ko browser ke `localStorage` mein save karta hai, isliye reload ke baad bhi rehte hain. Cards ya details page se item add karein; header ke Bag button se quantity badhayein, item hataayein, aur subtotal dekhein.
 
 ### 6. Product details page
 
