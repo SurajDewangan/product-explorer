@@ -18,7 +18,7 @@ export default function App() {
       </main>
       <footer className="border-t border-ink/10 bg-paper">
         <div className="page-shell flex flex-col gap-2 py-6 text-xs font-medium uppercase tracking-[0.12em] text-ink/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>Product Explorer · good things, found.</p>
+          <p>Product Explorer · Suraj Mart, found.</p>
           <p>Product data provided by DummyJSON</p>
         </div>
       </footer>

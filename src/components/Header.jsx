@@ -13,22 +13,11 @@ export default function Header() {
     <header className="sticky top-0 z-30 border-b border-ink/10 bg-paper/90 backdrop-blur-xl">
       <div className="page-shell flex h-[72px] items-center justify-between">
         <Link to="/" className="flex items-center gap-3" aria-label="Product Explorer home">
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-lime">
-            <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
-              <path
-                d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinejoin="round"
-              />
-              <path
-                d="m4.5 7.7 7.5 4.4 7.5-4.4M12 12v8.5"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
+          <img
+            src="/images/suraj-profile.png"
+            alt="Suraj profile"
+            className="h-10 w-10 rounded-full object-cover ring-2 ring-ink/10"
+          />
           <span className="text-[16px] font-black tracking-tight text-ink">
             Suraj<span className="text-ink/40">Mart</span><span className="ml-1 text-lime-700">.</span>
           </span>
